@@ -21,6 +21,7 @@ Terminus has been tested on these device/build pairs:
 | iPhone 11 Pro (`iPhone12,3`) | 27.2.1 | `24B156` |
 | iPhone SE (2nd generation, `iPhone12,8`) | 27.0.1 | `24A446` |
 | iPhone SE (2nd generation, `iPhone12,8`) | 27.2.1 | `24B156` |
+| iPhone 13 (`iPhone14,5`) | 27.2.1 | `24B156` |
 | iPhone 18 Pro (`iPhone19,2`) | 27.0.1 | `24A446` |
 | iPhone Duo (`iPhone19,4`) | 27.1 | `24A94425` |
 
@@ -39,6 +40,12 @@ before ANE initialization.
 The `iPhone19,2` / `24A446` profile is runtime-validated on iPhone 18 Pro. Its
 `arm64e.x1` kernel layout, H18 carrier planes, scratch window, standard kernel
 I/O proof and acknowledged bulk session were all verified on the exact build.
+
+The `iPhone14,5` / `24B156` profile is runtime-validated on iPhone 13. Its
+kernel addresses, A15 ANE read/write/zero geometry, trace-ring scratch window
+and H18 zero carrier with the main-sp+0xe0 caller procedure lane were verified
+on the exact build (`KRW PROOF PASS`, `KRW_API PROBE PASS` with unaligned
+cross-qword write, neighbor-preserving restore and exact relay restore).
 
 ## ANE parser bug
 

@@ -219,6 +219,11 @@ static const KRWSocketTarget kSocketTargets[] = {
     {"iphone12,8-24B156", 0xfffffff00acff058ULL,
      0xfffffff007c631b8ULL, 0xfffffff007c631c0ULL,
      0xfffffff00acc0038ULL},
+    // References verified in 24B156 kernelcache: proc_find at 0xfffffff00a744608,
+    // physical lookup at 0xfffffff00aa63220/0xfffffff00aa63234, and sbappendstream.
+    {"iphone14,5-24B156", 0xfffffff00adf42d8ULL,
+     0xfffffff007c6f678ULL, 0xfffffff007c6f680ULL,
+     0xfffffff00adb4478ULL},
 };
 
 static const KRWSocketTarget *SocketTargetForProfile(
@@ -1186,7 +1191,10 @@ static void KSLideLogToContext(void *opaque, const char *message) {
     uint32_t sourceSubtype = Read32(data, 8);
     if (Read32(data, 0) != 0xbeefface || Read32(data, 4) != 0x80 ||
         !_profile->hwxCPUSubtype ||
-        (sourceSubtype != 7 && sourceSubtype != _profile->hwxCPUSubtype)) {
+        // Subtype 3 (H12), 7 (H16) and 11 (H18) carriers are retargeted to
+        // the running ANE; any other source must already be native.
+        (sourceSubtype != 3 && sourceSubtype != 7 && sourceSubtype != 11 &&
+         sourceSubtype != _profile->hwxCPUSubtype)) {
         [self fail:[NSString stringWithFormat:@"template %@ header mismatch", name]
               code:10 error:error];
         return nil;
@@ -3134,8 +3142,13 @@ static void KSLideLogToContext(void *opaque, const char *message) {
     // H18 reloads it from main-sp+0xd8.  Each output plane advances four
     // bytes, so the persistent caller-stack overwrite moves back two planes
     // on H18.  The callee-saved x22/x19 lanes remain 97/98 and 103/104.
+    // Builds that pair the H18 zero carrier with main-sp+0xe0 (iPhone14,5 /
+    // 24B156) record plane 165 explicitly in the profile.
     const BOOL h18ExactLayout = _profile->zeroMapCount == 2;
-    const uint32_t callerProcedureLowPlane = h18ExactLayout ? 163 : 165;
+    const uint32_t callerProcedureLowPlane =
+        _profile->exactCallerProcedureLowPlane
+            ? _profile->exactCallerProcedureLowPlane
+            : (h18ExactLayout ? 163 : 165);
     const uint32_t callerProcedureHighPlane =
         callerProcedureLowPlane + 1;
     BOOL patched =
