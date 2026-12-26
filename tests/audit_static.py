@@ -42,6 +42,7 @@ def main() -> None:
         ("iPhone18,2", "24B156"),
         ("iPhone17,5", "24A446"),
         ("iPhone14,3", "24A446"),
+        ("iPhone18,2", "24A446"),
         ("iPhone19,2", "24A446"),
         ("iPhone19,4", "24A94425"),
         ("iPhone19,4", "24B91034"),
@@ -80,6 +81,7 @@ def main() -> None:
     assert "grabkernel.m in Sources" in project
 
     engine = read(KRW / "krw.m")
+    assert '"iphone18,2-24A446-kaslr"' in profiles
     readme = read(ROOT / "readme.md")
     assert '"iphone18,1-24A446-kaslr"' in profiles
     assert "- (BOOL)prefersBulkProof" in engine

@@ -252,6 +252,9 @@ static inline KRWDuoRemoteCallTarget KRWDuoRemoteCallCurrentTarget(void)
         } else if (KRWDuoSystemValueEquals("hw.machine", "iPhone18,2") &&
                    KRWDuoSystemValueEquals("kern.osversion", "24B156")) {
             target = KRWDuoRemoteCallTarget24B156H18;
+        } else if (KRWDuoSystemValueEquals("hw.machine", "iPhone18,2") &&
+                   KRWDuoSystemValueEquals("kern.osversion", "24A446")) {
+            target = KRWDuoRemoteCallTarget24A446H18;
         } else if (KRWDuoSystemValueEquals("hw.machine", "iPhone18,1") &&
                    KRWDuoSystemValueEquals("kern.osversion", "24A446")) {
             target = KRWDuoRemoteCallTarget24A446H18;
@@ -323,7 +326,8 @@ KRWDuoRemoteCallOffsetsForCurrentTarget(void)
         static KRWDuoRemoteCallOffsets offsets;
         dispatch_once(&once, ^{
             offsets = kKRWDuoRemoteCallOffsets24A94425;
-            /* Exact iPhone18,1/24A446 matches.  proc_iterate begins at
+            /* Exact H18/24A446 matches (iPhone18,1 and iPhone18,2 share
+             * this kernelcache).  proc_iterate begins at
              * 0xfffffe000b0f9554 and loads allproc at +0xfc.  proc_find
              * begins at 0xfffffe000b0f1bf8 and loads the PID descriptor at
              * +0x9c.  convert_port_to_task begins at 0xfffffe000abc9328 and

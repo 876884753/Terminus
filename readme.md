@@ -112,6 +112,7 @@ Terminus has been tested on these device/build pairs:
 | iPhone SE (2nd generation, `iPhone12,8`) | 27.2.1 | `24B156` |
 | iPhone 14 Pro Max (`iPhone15,3`) | 27.2.1 | `24B156` |
 | iPhone 13 Pro Max (`iPhone14,3`) | 27.0.1 | `24A446` |
+| iPhone 17 Pro Max (`iPhone18,2`) | 27.0.1 | `24A446` |
 | iPhone 18 Pro (`iPhone19,2`) | 27.0.1 | `24A446` |
 | iPhone Duo (`iPhone19,4`) | 27.1 | `24A94425` |
 | iPhone Duo (`iPhone19,4`) | 27.2.1 | `24B91034` |
