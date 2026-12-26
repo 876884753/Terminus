@@ -30,6 +30,7 @@
       235,
       236
     ],
+    "remote_call_offsets": "docs/IPHONE19_4_24B91034.md",
     "scratch_base": "0xfffffe000ba13b38",
     "scratch_derivation": "last 0x3000 bytes of the IOMobileGraphicsFamily trace ring below the counter, the ipad16,1-24B156 construction",
     "trace_counter_offset": "0x1ca28",
@@ -55,6 +56,9 @@
     "kaslr": "slide 0x373a4000, kernel base 0xfffffe003e3b0000 (LZFSE disclosure 1015 ms, 164 votes to 25) and slide 0x312ec000 on a later boot (877 ms, 31 votes to 9); kernelcache UUID 49A73311-6FC8-3834-8DD5-96BD5BCBBEA5 matched kern.uuid",
     "kread_oracle": "0xfffffe003beb8400 -> 0x14000a24d503409f",
     "proof": "KRW_API PROBE PASS on two consecutive runs (84207 ms and 87483 ms); KREAD PASS; KWRITE PASS size=0xd unaligned=1 cross_qword=1 neighbors=preserved restore=exact; 4 kreadbuf and 2 kwritebuf passes per run; 19 relay restores per run, all restore_verified=1",
+    "remote_call_cleanup": "RC DUO CLEANUP target_handler_retained=1 reason=threads-ro-rotated reboot_required=1; state, fields and task guard restored; boot-scoped exception handler retained, full reboot before another RemoteCall attempt",
+    "remote_call_getpid": "RC DUO RESULT function=getpid value=37 expected=37",
+    "remote_call_overlay": "RC DUO CALL overlay=PASS window=0x0200007474de5800 image_view=0x0600007477bef200 restore=outer-run-loop; 57 remote calls, all valid=1",
     "transport": "bounded-post-store-reject on every carrier load (com.apple.appleneuralengine error 53 after the store), 2560 loads per run with exception=0"
   },
   "schema": 1,
