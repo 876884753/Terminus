@@ -27,6 +27,17 @@ jobs:
       - name: Patch mode markers
         run: python3 tools/patch_terminus_modes.py
 
+      - name: Guard the source edits
+        run: |
+          set -e
+          grep -q 'iphone18,2-24A446' sources/krw/target_profile.m \
+            || { echo "::error:: profile row missing"; exit 1; }
+          if grep -q 'sourceSubtype != 7 && sourceSubtype != _profile->hwxCPUSubtype' sources/krw/krw.m; then
+            echo "::error:: template subtype clause still present"; exit 1
+          fi
+          grep -q 'terminus-kaslr-only' sources/krw/krw.m \
+            || { echo "::error:: kaslr-only marker patch missing"; exit 1; }
+
       - name: Check the profile row
         run: |
           grep -q 'iphone18,2-24A446' sources/krw/target_profile.m || {
