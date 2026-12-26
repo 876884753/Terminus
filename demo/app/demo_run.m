@@ -70,9 +70,15 @@ static BOOL RunDuo(void (^report)(DemoPhase))
     return passed;
 }
 
-static BOOL RunLegacy(KRWInfo info, void (^report)(DemoPhase))
+static BOOL RunLegacy(KRWInfo info, RCDemoTarget target,
+                      void (^report)(DemoPhase))
 {
-    rc_compat_init(info.kernelSlide);
+    if (!rc_compat_init(info.kernelSlide, target)) {
+        DemoLog([NSString stringWithFormat:
+            @"legacy RemoteCall constants unavailable for target %lu",
+            (unsigned long)target]);
+        return NO;
+    }
 
     NSString *error = nil;
     if (!RCBulkSessionBegin(&error)) {
@@ -112,7 +118,9 @@ void RemoteCallRun(void (^phase)(DemoPhase))
             return;
         }
 
-        if (target == RCDemoTargetLegacy24B156) {
+        BOOL legacyTarget = target == RCDemoTargetLegacy24B156 ||
+            target == RCDemoTargetLegacy24B119;
+        if (legacyTarget) {
             NSString *error = nil;
             if (!RCBulkSessionAdmit(&error)) {
                 DemoLog(error);
@@ -143,7 +151,7 @@ void RemoteCallRun(void (^phase)(DemoPhase))
         BOOL x1RemoteCall = target == RCDemoTargetDuo24A94425 ||
             target == RCDemoTargetX1Phone24A446;
         BOOL passed = x1RemoteCall ? RunDuo(report) :
-            RunLegacy(info, report);
+            RunLegacy(info, target, report);
         report(passed ? DemoPhaseDone : DemoPhaseFailed);
     });
 }

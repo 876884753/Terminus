@@ -69,7 +69,10 @@ closes the sockets, and unlocks and unmaps the page.
 
 `Demo` contains a SpringBoard remote-call demonstration built on
 Terminus. It installs an animated overlay that remains active after Demo exits.
-Reboot before retrying if `Documents/bulk_session.open` survives a run.
+Reboot before retrying if `Documents/bulk_session.open` survives a run. Its
+legacy A13 RemoteCall path supports `iPhone12,8` / `24B156` and
+`iPhone12,1` / `24B119`; the arm64e.x1 path supports `iPhone19,2` / `24A446`
+and `iPhone19,4` / `24A94425`.
 
 ## KASLR slide recovery
 
@@ -100,6 +103,7 @@ Terminus has been tested on these device/build pairs:
 | Device | iOS version | Build |
 | --- | --- | --- |
 | iPad mini (A17 Pro, `iPad16,1`) | 27.2.1 | `24B156` |
+| iPhone 11 (`iPhone12,1`) | 27.2 | `24B119` |
 | iPhone 11 (`iPhone12,1`) | 27.2.1 | `24B156` |
 | iPhone 11 Pro (`iPhone12,3`) | 27.2.1 | `24B156` |
 | iPhone SE (2nd generation, `iPhone12,8`) | 27.0.1 | `24A446` |

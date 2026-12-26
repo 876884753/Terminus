@@ -27,6 +27,8 @@ def main() -> None:
     targets = read(APP / "demo_target.m")
     lease = read(APP / "bulk_session_lease.m")
     for value in (
+        "iPhone12,1",
+        "24B119",
         "iPhone12,8",
         "24B156",
         "iPhone19,2",
@@ -35,6 +37,16 @@ def main() -> None:
         "24A94425",
     ):
         assert value in targets
+    compat = read(APP / "rc_compat.m")
+    for value in (
+        "0xfffffff00acc0200ULL",
+        "0xfffffff00ad58200ULL",
+        "0xfffffff00a16538cULL",
+        "0xfffffff00a1f938cULL",
+    ):
+        assert value in compat
+    assert "gRCLrAfterMtxLockStatic" in read(APP / "remotecall.m")
+    assert "RCDemoTargetLegacy24B119" in runner
     assert "RCDemoTargetUnsupported" in runner
     assert "krw_duo_remote_call" in runner
     assert "bulk_session.open" in lease
