@@ -171,6 +171,12 @@ subtype 9, and composed zero+write-max exact writes. The kernel I/O proof passed
 on the exact build. The Duo RemoteCall path was also verified on the exact
 build: `getpid` returned 37 and the SpringBoard overlay reported `overlay=PASS`.
 
+The `iPhone17,3` / `24A446` (iPhone 16) profile is included as a static
+candidate derived from the exact IPSW. It uses its own kernel addresses and
+the same A18 H17 carrier plan as the validated iPhone17,5 route, but no
+hardware proof has been recorded for this device yet. See the
+[bring-up record](docs/IPHONE17_3_24A446.md).
+
 ## Credits
 
 - [0xjohnny](https://x.com/0xjohnny) for developing the ANE kernel exploit.

@@ -20,3 +20,11 @@ and boot-scoped cleanup limit.
   the exact kernel and AppleH16ANEInterface artifacts recorded in the profile.
   The RemoteCall cleanup remains boot-scoped and requires a reboot. This is
   not a root, persistence, SPTM-bypass, or complete-jailbreak claim.
+
+## Static candidates
+
+- `iPhone17,3` / `24A446` (iPhone 16, iOS 27.0.1): kernel addresses, ANE
+  geometry, and RemoteCall globals are derived from the exact release
+  kernelcache. The carrier plan follows the validated iPhone17,5 A18 route,
+  but this device has not yet passed a hardware proof. See
+  [`IPHONE17_3_24A446.md`](../docs/IPHONE17_3_24A446.md).
