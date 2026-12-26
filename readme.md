@@ -104,6 +104,7 @@ Terminus has been tested on these device/build pairs:
 | --- | --- | --- |
 | iPad mini (A17 Pro, `iPad16,1`) | 27.2.1 | `24B156` |
 | iPhone 11 (`iPhone12,1`) | 27.2 | `24B119` |
+| iPhone 15 Pro Max (`iPhone16,2`) | 27.0.1 | `24A446` |
 | iPhone 11 (`iPhone12,1`) | 27.2.1 | `24B156` |
 | iPhone 11 Pro (`iPhone12,3`) | 27.2.1 | `24B156` |
 | iPhone SE (2nd generation, `iPhone12,8`) | 27.0.1 | `24A446` |
@@ -156,6 +157,12 @@ kernel I/O with exact restore and the SpringBoard RemoteCall demonstration.
 See the [bring-up record](docs/IPHONE19_4_24B91034.md); RemoteCall leaves
 boot-scoped exception state and requires a full reboot before another
 attempt.
+
+The `iPhone16,2` / `24A446` profile is runtime-validated on iPhone 15 Pro Max.
+It keeps the older 39-bit `0xfffffff...` kernel VA layout and runs the Duo
+RemoteCall path with the x1 24A446 thread offsets shifted by -0x10. RemoteCall
+and the overlay window were verified on the exact build (`getpid` returns 37,
+`overlay=PASS`).
 
 ## Credits
 
