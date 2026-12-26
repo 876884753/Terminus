@@ -104,6 +104,7 @@ Terminus has been tested on these device/build pairs:
 | iPhone 11 Pro (`iPhone12,3`) | 27.2.1 | `24B156` |
 | iPhone SE (2nd generation, `iPhone12,8`) | 27.0.1 | `24A446` |
 | iPhone SE (2nd generation, `iPhone12,8`) | 27.2.1 | `24B156` |
+| iPhone 13 Pro Max (`iPhone14,3`) | 27.0.1 | `24A446` |
 | iPhone 18 Pro (`iPhone19,2`) | 27.0.1 | `24A446` |
 | iPhone Duo (`iPhone19,4`) | 27.1 | `24A94425` |
 
@@ -122,6 +123,11 @@ before ANE initialization.
 The `iPhone19,2` / `24A446` profile is runtime-validated on iPhone 18 Pro. Its
 `arm64e.x1` kernel layout, H18 carrier planes, scratch window, standard kernel
 I/O proof and acknowledged bulk session were all verified on the exact build.
+
+The `iPhone14,3` / `24A446` profile is runtime-validated on iPhone 13 Pro Max.
+Its H18 carrier planes, trace-ring scratch, standard kernel I/O proof
+(`KRW_API PROBE PASS`) and bulk regression (`KRW_API BULK_PROBE PASS`) were
+verified on the exact build.
 
 ## Credits
 
