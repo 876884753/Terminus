@@ -100,6 +100,7 @@ Terminus has been tested on these device/build pairs:
 | Device | iOS version | Build |
 | --- | --- | --- |
 | iPad mini (A17 Pro, `iPad16,1`) | 27.2.1 | `24B156` |
+| iPhone 16e (`iPhone17,5`) | 27.0.1 | `24A446` |
 | iPhone 11 (`iPhone12,1`) | 27.2.1 | `24B156` |
 | iPhone 11 Pro (`iPhone12,3`) | 27.2.1 | `24B156` |
 | iPhone SE (2nd generation, `iPhone12,8`) | 27.0.1 | `24A446` |
@@ -122,6 +123,11 @@ before ANE initialization.
 The `iPhone19,2` / `24A446` profile is runtime-validated on iPhone 18 Pro. Its
 `arm64e.x1` kernel layout, H18 carrier planes, scratch window, standard kernel
 I/O proof and acknowledged bulk session were all verified on the exact build.
+
+The `iPhone17,5` / `24A446` profile is runtime-validated on iPhone 16e. It uses
+the H17-compiled read carrier, the two-pair H18 zero graph retargeted to
+subtype 9, and composed zero+write-max exact writes. The kernel I/O proof passed
+on the exact build.
 
 ## Credits
 
