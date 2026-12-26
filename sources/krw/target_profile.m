@@ -354,6 +354,75 @@ static const KRWTargetProfile kProfiles[] = {
         .zeroMapCount = 1,
     },
     {
+        // iPhone17,3 on 27.0.1.  Every kernel address below comes from the
+        // exact 24A446 release kernelcache.  Its H16 ANE driver maps
+        // ane-type 0x200 to HWX subtype 9 (h17), and the complete caller
+        // chain matches the H18 carrier geometry: x26 at planes 237/238 for
+        // reads, x24 at 93/94 for UMAX, and x29 at 105/106 for the bounded
+        // zero store.  The read carrier is read_s9_template and the zero
+        // carrier is the H18 model retargeted to 9 (zero_s9_h18).
+        .identifier = "iphone17,3-24A446",
+        .machine = "iPhone17,3",
+        .build = "24A446",
+        .capabilities = KRWCapabilityBootKCRead |
+            KRWCapabilityBootKCWrite |
+            KRWCapabilityUnalignedBufferIO |
+            KRWCapabilityExactRelayRestore |
+            KRWCapabilityTransientZeroWrite |
+            KRWCapabilityArbitraryMappedRead |
+            KRWCapabilityArbitraryMappedWrite |
+            KRWCapabilityCrossQwordIO |
+            KRWCapabilityCrossPageIO |
+            KRWCapabilityNeighborPreserving |
+            KRWCapabilityPersistentLifecycle,
+        .staticKernelBase = 0xfffffff00700c000ULL,
+        .imageSize = 0x4994000ULL,
+        .traceRingBase = 0xfffffff00b95ca80ULL,
+        .traceRingCounter = 0xfffffff00b974a80ULL,
+        // Final page-aligned 0x3000 bytes of the kernel __KLDDATA segment,
+        // after __bss.  This is the only writable fileset segment tail on this
+        // kernel with at least 0x3000 bytes of unreferenced padding.
+        .scratchBase = 0xfffffff00b701000ULL,
+        .scratchSize = 0x3000ULL,
+        .textExecBase = 0xfffffff00ab48000ULL,
+        .textExecProbeSize = 0x100000ULL,
+        .hostVMInfo64ControlBase = 0xfffffff00b708128ULL,
+        .hostVMInfo64DataBase = 0xfffffff00b7f6030ULL,
+        .hostVMInfo64Size = 0x1a0,
+        .bulkReadControlBase = 0xfffffff00b708218ULL,
+        .bulkReadDataBase = 0xfffffff00b7f62ccULL,
+        .bulkReadFlavor = 3,
+        .bulkReadCount = 4,
+        .bulkReadAckControlBase = 0xfffffff00b708150ULL,
+        .bulkReadAckDataBase = 0xfffffff00b7f61d0ULL,
+        .bulkReadAckFlavor = 5,
+        .bulkReadAckCount = 12,
+        .readPostObjectLinkOffset = 0x2710,
+        .readSinkLowPlane = 237,
+        .readSinkHighPlane = 238,
+        .hwxCPUSubtype = 9,
+        .readTemplate = "read_s9_template",
+        .readTemplateSize = 65536,
+        .readTemplateSHA256 =
+            "87ded250e2962d0ca0831c8c9eb0a189481e6522b9f509feba7fcc4625a0ad91",
+        .writeTemplate = "write_max_template",
+        .writeTemplateSize = 81920,
+        .writeTemplateSHA256 =
+            "e42142a4703dc6f575eda8ce3b3044a77a4b35b51b22a731455c3585d188e280",
+        .writeLowPlane = 93,
+        .writeHighPlane = 94,
+        .exactBindVectorOffset = 0x160,
+        .exactWriteTemplate = "write_exact6_template",
+        .exactWriteTemplateSize = 81920,
+        .exactWriteTemplateSHA256 =
+            "8c176a4379c7c7ad30558ba5452c3f1f573f7b3bb430ddff48ae14a08cc8b636",
+        .zeroTemplate = "zero_s9_h18",
+        .zeroTemplateSize = 81920,
+        .zeroTemplateSHA256 =
+            "f47201b1cd41ebaa054c83a67688a7b49670194b7fd34c2721673653a415dd6f",
+        .zeroMapCount = 2,
+    },
+    {
         // A20 Pro (iPhone19,2) on 27.0.1.  Every kernel address below comes
         // from the exact 24A446 arm64e.x1 release kernelcache.  The H16 ANE
         // parser's complete caller chain retains the H18 carrier geometry:

@@ -10,12 +10,14 @@ RESOURCES = ROOT / "resources"
 
 TEMPLATES = {
     "read_template.hwx": "40105d616b233d7cc629b5ab58f213d419ae00c2840d3d5771ce337b08cb1e24",
+    "read_s9_template.hwx": "87ded250e2962d0ca0831c8c9eb0a189481e6522b9f509feba7fcc4625a0ad91",
     "read_h12_template.hwx": "d877368e572f5f2fb95f4a4597ad199b2cae84e4f7d574418e3272fc045bd20b",
     "write_max_template.hwx": "e42142a4703dc6f575eda8ce3b3044a77a4b35b51b22a731455c3585d188e280",
     "write_exact6_template.hwx": "8c176a4379c7c7ad30558ba5452c3f1f573f7b3bb430ddff48ae14a08cc8b636",
     "zero_template.hwx": "2b75edc7f48c90260ede274c2934d835d4e3f9b918fd11e82a9aca9c5af44d63",
     "zero_h12_template.hwx": "f2bd0dbb4838a10763c8ba381cbedc551528b7c7dc40f285e0e1fd6e2fad16dc",
     "zero_h18_template.hwx": "c12e9328a4a7a0c16a402ad9a9706ba77c3a480853ebaab8f4db116c8747b83d",
+    "zero_s9_h18.hwx": "f47201b1cd41ebaa054c83a67688a7b49670194b7fd34c2721673653a415dd6f",
 }
 
 
@@ -34,12 +36,15 @@ def main() -> None:
         ("iPhone12,3", "24B156"),
         ("iPhone12,8", "24B156"),
         ("iPhone12,8", "24A446"),
+        ("iPhone17,3", "24A446"),
         ("iPhone19,2", "24A446"),
         ("iPhone19,4", "24A94425"),
         ("iPhone19,4", "24C65"),
     ):
         assert f'"{machine}"' in profiles
         assert f'"{build}"' in profiles
+    assert '.readTemplate = "read_s9_template",' in profiles
+    assert '.zeroTemplate = "zero_s9_h18",' in profiles
 
     public = read(KRW / "krw.h")
     private = read(KRW / "krw_internal.h")
