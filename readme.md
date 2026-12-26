@@ -111,6 +111,7 @@ Terminus has been tested on these device/build pairs:
 | iPhone 14 Pro Max (`iPhone15,3`) | 27.2.1 | `24B156` |
 | iPhone 18 Pro (`iPhone19,2`) | 27.0.1 | `24A446` |
 | iPhone Duo (`iPhone19,4`) | 27.1 | `24A94425` |
+| iPhone Duo (`iPhone19,4`) | 27.2.1 | `24B91034` |
 
 Bringing up a target means deriving its kernel addresses, scratch and copyout
 layout, ANE subtype and plane geometry, then adapting native HWX carriers and
@@ -144,6 +145,12 @@ The iPhone18,1 research port is installed from source with the tester's own
 Apple Development signing. No universal signed IPA is provided. The guide
 documents Xcode setup, required scheme arguments, installation, launch, and
 cleanup.
+
+The `iPhone19,4` / `24B91034` profile was tested on iPhone Duo for mapped
+kernel I/O with exact restore and the SpringBoard RemoteCall demonstration.
+See the [bring-up record](docs/IPHONE19_4_24B91034.md); RemoteCall leaves
+boot-scoped exception state and requires a full reboot before another
+attempt.
 
 ## Credits
 

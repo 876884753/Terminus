@@ -210,6 +210,7 @@ typedef enum {
     KRWDuoRemoteCallTarget24A446,
     KRWDuoRemoteCallTarget24B156H18,
     KRWDuoRemoteCallTarget24A446H18,
+    KRWDuoRemoteCallTarget24B91034,
 } KRWDuoRemoteCallTarget;
 
 static inline int KRWDuoSystemValueEquals(const char *name,
@@ -242,6 +243,9 @@ static inline KRWDuoRemoteCallTarget KRWDuoRemoteCallCurrentTarget(void)
         } else if (KRWDuoSystemValueEquals("hw.machine", "iPhone18,1") &&
                    KRWDuoSystemValueEquals("kern.osversion", "24A446")) {
             target = KRWDuoRemoteCallTarget24A446H18;
+        } else if (KRWDuoSystemValueEquals("hw.machine", "iPhone19,4") &&
+                   KRWDuoSystemValueEquals("kern.osversion", "24B91034")) {
+            target = KRWDuoRemoteCallTarget24B91034;
         } else {
             target = KRWDuoRemoteCallTargetUnsupported;
         }
@@ -328,6 +332,24 @@ KRWDuoRemoteCallOffsetsForCurrentTarget(void)
             offsets.thread_mach_exc_type = 0x3c4;
             offsets.thread_mach_exc_code = 0x3c8;
             offsets.thread_mach_exc_subcode = 0x3d0;
+        });
+        return &offsets;
+    }
+    if (target == KRWDuoRemoteCallTarget24B91034) {
+        static dispatch_once_t once;
+        static KRWDuoRemoteCallOffsets offsets;
+        dispatch_once(&once, ^{
+            // Exact iPhone19,4 / 24B91034 (iOS 27.2.1) layout, checked in its
+            // kernelcache.  The T8160 structure layout is the 24A94425 one;
+            // only these two late __DATA globals, the platform policy pointer
+            // and the task shared-region slide slot move.
+            offsets = kKRWDuoRemoteCallOffsets24A94425;
+            offsets.allproc = UINT64_C(0xfffffe000b820940);
+            offsets.pid_hash_descriptor = UINT64_C(0xfffffe000b8d7a28);
+            offsets.platform_task_policy = UINT64_C(0xfffffe0007ef0d88);
+            // shared_region_update_task stores the 32-bit slide at +0x640 on
+            // this build; the inherited +0x644 is the 27.1 slot.
+            offsets.task_shared_region_slide = 0x640;
         });
         return &offsets;
     }

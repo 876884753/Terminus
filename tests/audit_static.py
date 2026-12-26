@@ -40,6 +40,7 @@ def main() -> None:
         ("iPhone18,2", "24B156"),
         ("iPhone19,2", "24A446"),
         ("iPhone19,4", "24A94425"),
+        ("iPhone19,4", "24B91034"),
         ("iPhone19,4", "24C65"),
     ):
         assert f'"{machine}"' in profiles
