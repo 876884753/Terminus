@@ -84,6 +84,9 @@ static const uint64_t kDuoUserVAMask = 0x7fffffffffULL;
  * 0x43b4d965fc689380 -> 39-bit 0xffffffe5fc689380 (valid), 42-bit 0x165fc689380. */
 static BOOL RCIsOldKernelVALayout(void) {
     KRWDuoRemoteCallTarget target = KRWDuoRemoteCallCurrentTarget();
+    /* Only the 0xfffffff... 39-bit targets belong here.  H18 targets
+     * (iPhone18,x / iPhone19,x) use the 42-bit tagged layout and must keep
+     * their pointer tags; adding one here would reintroduce the tag fault. */
     return target == KRWDuoRemoteCallTarget24A446H18Phone16 ||
         target == KRWDuoRemoteCallTarget24A446H17Phone17_5 ||
         target == KRWDuoRemoteCallTarget24A446H17Phone17_3;
