@@ -12,3 +12,11 @@ iPhone 17 Pro Max hardware for mapped kernel I/O, acknowledged bulk I/O, and
 the SpringBoard RemoteCall demonstration. See
 [`IPHONE18_2_24B156.md`](../docs/IPHONE18_2_24B156.md) for the offset evidence
 and boot-scoped cleanup limit.
+
+## Runtime-validated ports
+
+- `iPhone18,1` / `24A446` (iPhone 17 Pro, iOS 27.0.1): mapped kernel
+  read/write and the SpringBoard RemoteCall overlay are runtime-validated on
+  the exact kernel and AppleH16ANEInterface artifacts recorded in the profile.
+  The RemoteCall cleanup remains boot-scoped and requires a reboot. This is
+  not a root, persistence, SPTM-bypass, or complete-jailbreak claim.
