@@ -40,6 +40,12 @@ The `iPhone19,2` / `24A446` profile is runtime-validated on iPhone 18 Pro. Its
 `arm64e.x1` kernel layout, H18 carrier planes, scratch window, standard kernel
 I/O proof and acknowledged bulk session were all verified on the exact build.
 
+The `iPhone18,3` / `24B156` profile was tested on iPhone 17 hardware for mapped
+kernel I/O, an acknowledged bulk session, and a SpringBoard RemoteCall overlay
+using the existing carriers. See the
+[bring-up record](docs/IPHONE18_3_24B156.md); RemoteCall leaves boot-scoped
+exception state and requires a full reboot before another attempt.
+
 ## ANE parser bug
 
 ANE models describe their inputs and outputs as numbered planes. As of iOS

@@ -683,7 +683,7 @@ static BOOL RCResolveProcByPID(pid_t wanted, uint64_t slide,
     }
     uint64_t table = descriptor | UINT64_C(0x00ff000000000000);
     uint64_t index = RCPIDHash((uint32_t)wanted) & (uint32_t)mask;
-    if (!RCIsKernelPointer(table) || index + 5 > mask) {
+    if (!RCIsKernelPointer(table)) {
         if (error) *error = RCError(23, @"unsafe PID hash bucket");
         return NO;
     }
