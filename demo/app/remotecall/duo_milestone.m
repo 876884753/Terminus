@@ -676,7 +676,11 @@ static uint64_t RCDecodeSMRPointer(uint64_t raw) {
         value &= ~0x1fULL;
     }
     uint64_t canonical = RCCanonicalize(value);
-    return canonical;
+    if (RCIsOldKernelVALayout()) return canonical;
+    /* H18 IPC tables are tagged heap objects.  Dropping the tag here made
+     * the ipc_entry read in RCResolvePortKobject fault with a kernel tag
+     * check during the iPhone18,2 / 24A446 Demo. */
+    return (canonical & ~kDuoTagMask) | (raw & kDuoTagMask);
 }
 
 static BOOL RCReadPointer(uint64_t address, uint64_t *value,
