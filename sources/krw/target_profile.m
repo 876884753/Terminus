@@ -208,6 +208,104 @@ static const KRWTargetProfile kProfiles[] = {
         .zeroMapCount = 1,
     },
     {
+        // iPhone 14 Pro Max (d74ap), A16, on 27.2.1 24B156.  Validated on
+        // the exact build; see device_profiles/iphone15,3-24b156.json.
+        // Kernel addresses come from the exact 24B156 kernelcache (sha256
+        // de463e15934e22b9a5e516e2556496ff7a6f63da91120c894c8f0ec77b5f7c64);
+        // the H11 evidence addresses come from its
+        // com.apple.driver.AppleH11ANEInterface kext.
+        .identifier = "iphone15,3-24B156",
+        .machine = "iPhone15,3",
+        .build = "24B156",
+        // Same AppleH11ANEInterface kext and 24B156 kernel build as the
+        // iPhone12,* rows; NoTargetZero stays off as in those rows.
+        .capabilities = KRWCapabilityBootKCRead |
+            KRWCapabilityBootKCWrite |
+            KRWCapabilityUnalignedBufferIO |
+            KRWCapabilityExactRelayRestore |
+            KRWCapabilityTransientZeroWrite |
+            KRWCapabilityArbitraryMappedRead |
+            KRWCapabilityArbitraryMappedWrite |
+            KRWCapabilityCrossQwordIO |
+            KRWCapabilityCrossPageIO |
+            KRWCapabilityNeighborPreserving |
+            KRWCapabilityPersistentLifecycle,
+        .staticKernelBase = 0xfffffff00700c000ULL,
+        // __LINKINFO vmaddr 0xfffffff00aef0000 minus the kernel __TEXT
+        // vmaddr 0xfffffff00700c000.
+        .imageSize = 0x3ee4000ULL,
+        // graphics_data_base 0xfffffff00aeaa1b8 + 0x4a28 / + 0x1ca28.
+        .traceRingBase = 0xfffffff00aeaebe0ULL,
+        .traceRingCounter = 0xfffffff00aec6be0ULL,
+        // Kernel __DATA,__bss ends at 0xfffffff00adb4f48 while its writable
+        // segment ends at 0xfffffff00adb8000.  Use the final page-aligned
+        // 0x3000 bytes of that linker padding.
+        .scratchBase = 0xfffffff00adb5000ULL,
+        .scratchSize = 0x3000ULL,
+        .textExecBase = 0xfffffff00a1a8000ULL,
+        .textExecProbeSize = 0x100000ULL,
+        // host_statistics64 cache table at 0xfffffff00ace80c8, stride 0x28.
+        // Entry 1 (HOST_VM_INFO64) points at 0xfffffff00ad75650.
+        .hostVMInfo64ControlBase = 0xfffffff00ace80f0ULL,
+        .hostVMInfo64DataBase = 0xfffffff00ad75650ULL,
+        .hostVMInfo64Size = 0x1a0,
+        // Read from the same table.  Slot 7 (0xfffffff00ace81e0, count 4)
+        // holds the backing pointer 0xfffffff00ad758ec; slot 2
+        // (0xfffffff00ace8118, count 12) holds 0xfffffff00ad757f0.  The
+        // kernel slot select at 0xfffffff00a1f0b1c maps flavor 3 -> slot 7
+        // (count > 3), flavor 5 -> slot 2 (count > 0xb), flavor 4 -> slot 1,
+        // and 0xfffffff00a1f0d04 computes 0xfffffff00ace80c8 + slot*0x28.
+        .bulkReadControlBase = 0xfffffff00ace81e0ULL,
+        .bulkReadDataBase = 0xfffffff00ad758ecULL,
+        .bulkReadFlavor = 3,
+        .bulkReadCount = 4,
+        .bulkReadAckControlBase = 0xfffffff00ace8118ULL,
+        .bulkReadAckDataBase = 0xfffffff00ad757f0ULL,
+        .bulkReadAckFlavor = 5,
+        .bulkReadAckCount = 12,
+        // H11 read path: the enclosing consumer frame preserves x27 at
+        // planes 235/236 and x19 at 251/252, as in the 24B156 H11 rows.
+        .readPostObjectLinkOffset = 0,
+        .readSinkLowPlane = 235,
+        .readSinkHighPlane = 236,
+        // AppleH11ANEInterface initializeANESoCConfig maps the DeviceTree
+        // ane-type 144 to field +0x90 = 6 (arch string "h15"), the value
+        // published as ANEDevicePropertyANECPUSubType.  The same switch gives
+        // 3 for ane-type 8 (the A13 rows) and 11 for ane-type 0x310 (the
+        // iPhone19,x rows).  The h15 ANE firmware name in this IPSW agrees.
+        .hwxCPUSubtype = 6,
+        // Subtype 6 has no native carrier: templateNamed: admits only
+        // subtype 7 or the profile subtype, so read_h12_template (subtype
+        // 3) is rejected.  The generic subtype-7 read carrier is retargeted
+        // to 6 and its layout resolves for planes 235/236/251/252.
+        .readTemplate = "read_template",
+        .readTemplateSize = 65536,
+        .readTemplateSHA256 =
+            "40105d616b233d7cc629b5ab58f213d419ae00c2840d3d5771ce337b08cb1e24",
+        .writeTemplate = "write_max_template",
+        .writeTemplateSize = 81920,
+        .writeTemplateSHA256 =
+            "e42142a4703dc6f575eda8ce3b3044a77a4b35b51b22a731455c3585d188e280",
+        // Sink planes as in the 24B156 H11 rows; the subtype-7 carrier is
+        // retargeted to 6.
+        .writeLowPlane = 91,
+        .writeHighPlane = 92,
+        // H11 bind walk: AppleH11ANEInterface 0xfffffff008974bac does
+        // ldp x8, x9, [x21, #0x160] (vector base/limit) and reloads the
+        // pair at 0xfffffff008974bec; the count at procedure+0xa0 is
+        // pinned and loaded at 0xfffffff008974bf0.
+        .exactBindVectorOffset = 0x160,
+        .exactWriteTemplate = "write_exact6_template",
+        .exactWriteTemplateSize = 81920,
+        .exactWriteTemplateSHA256 =
+            "8c176a4379c7c7ad30558ba5452c3f1f573f7b3bb430ddff48ae14a08cc8b636",
+        .zeroTemplate = "zero_template",
+        .zeroTemplateSize = 65536,
+        .zeroTemplateSHA256 =
+            "2b75edc7f48c90260ede274c2934d835d4e3f9b918fd11e82a9aca9c5af44d63",
+        .zeroMapCount = 1,
+    },
+    {
         // A13 (iPhone12,8) on 27.2.1.  The exact-build ANE driver is
         // byte-identical to iPhone12,1/24B156, so the carriers and sink
         // planes below are the runtime-validated H12 set.  Kernel addresses
