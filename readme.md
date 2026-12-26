@@ -178,6 +178,12 @@ Its H18 carrier planes, trace-ring scratch, standard kernel I/O proof
 (`KRW_API PROBE PASS`) and bulk regression (`KRW_API BULK_PROBE PASS`) were
 verified on the exact build.
 
+The `iPhone17,3` / `24A446` (iPhone 16) profile is included as a static
+candidate derived from the exact IPSW. It uses its own kernel addresses and
+the same A18 H17 carrier plan as the validated iPhone17,5 route, but no
+hardware proof has been recorded for this device yet. See the
+[bring-up record](docs/IPHONE17_3_24A446.md).
+
 ## Credits
 
 - [0xjohnny](https://x.com/0xjohnny) for developing the ANE kernel exploit.

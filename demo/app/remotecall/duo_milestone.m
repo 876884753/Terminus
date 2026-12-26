@@ -85,7 +85,8 @@ static const uint64_t kDuoUserVAMask = 0x7fffffffffULL;
 static BOOL RCIsOldKernelVALayout(void) {
     KRWDuoRemoteCallTarget target = KRWDuoRemoteCallCurrentTarget();
     return target == KRWDuoRemoteCallTarget24A446H18Phone16 ||
-        target == KRWDuoRemoteCallTarget24A446H17Phone17_5;
+        target == KRWDuoRemoteCallTarget24A446H17Phone17_5 ||
+        target == KRWDuoRemoteCallTarget24A446H17Phone17_3;
 }
 static uint64_t RCVAMask(void) {
     return RCIsOldKernelVALayout() ? 0x7fffffffffULL : kDuoVAMask;

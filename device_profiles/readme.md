@@ -33,3 +33,11 @@ and boot-scoped cleanup limit.
   `0x49c08000`, capabilities `0xbff`), and the Demo SpringBoard overlay
   worked. Record: `iphone18,2-24a446.json`; active row
   `iphone18,2-24A446-kaslr`.
+
+## Static candidates
+
+- `iPhone17,3` / `24A446` (iPhone 16, iOS 27.0.1): kernel addresses, ANE
+  geometry, and RemoteCall globals are derived from the exact release
+  kernelcache. The carrier plan follows the validated iPhone17,5 A18 route,
+  but this device has not yet passed a hardware proof. See
+  [`IPHONE17_3_24A446.md`](../docs/IPHONE17_3_24A446.md).
