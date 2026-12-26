@@ -111,6 +111,7 @@ Terminus has been tested on these device/build pairs:
 | iPhone SE (2nd generation, `iPhone12,8`) | 27.0.1 | `24A446` |
 | iPhone SE (2nd generation, `iPhone12,8`) | 27.2.1 | `24B156` |
 | iPhone 14 Pro Max (`iPhone15,3`) | 27.2.1 | `24B156` |
+| iPhone 13 Pro Max (`iPhone14,3`) | 27.0.1 | `24A446` |
 | iPhone 18 Pro (`iPhone19,2`) | 27.0.1 | `24A446` |
 | iPhone Duo (`iPhone19,4`) | 27.1 | `24A94425` |
 | iPhone Duo (`iPhone19,4`) | 27.2.1 | `24B91034` |
@@ -170,6 +171,11 @@ the H17-compiled read carrier, the two-pair H18 zero graph retargeted to
 subtype 9, and composed zero+write-max exact writes. The kernel I/O proof passed
 on the exact build. The Duo RemoteCall path was also verified on the exact
 build: `getpid` returned 37 and the SpringBoard overlay reported `overlay=PASS`.
+
+The `iPhone14,3` / `24A446` profile is runtime-validated on iPhone 13 Pro Max.
+Its H18 carrier planes, trace-ring scratch, standard kernel I/O proof
+(`KRW_API PROBE PASS`) and bulk regression (`KRW_API BULK_PROBE PASS`) were
+verified on the exact build.
 
 ## Credits
 

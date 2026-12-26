@@ -41,6 +41,7 @@ def main() -> None:
         ("iPhone18,1", "24A446"),
         ("iPhone18,2", "24B156"),
         ("iPhone17,5", "24A446"),
+        ("iPhone14,3", "24A446"),
         ("iPhone19,2", "24A446"),
         ("iPhone19,4", "24A94425"),
         ("iPhone19,4", "24B91034"),
@@ -81,11 +82,11 @@ def main() -> None:
     engine = read(KRW / "krw.m")
     readme = read(ROOT / "readme.md")
     assert '"iphone18,1-24A446-kaslr"' in profiles
-    assert "retargetableH18Seed" in engine
     assert "- (BOOL)prefersBulkProof" in engine
     assert "return UsesH12NativeReadCarrier(_profile);" in engine
     assert '#import "kaslr_slide.h"' in engine
     assert "kslide_resolve(" in engine
+    assert "sourceSubtype != 11" in engine
     assert "https://x.com/ecc521" in readme
     assert "ecdsa521" not in readme
     assert "https://github.com/alfiecg24/libgrabkernel2" in readme
