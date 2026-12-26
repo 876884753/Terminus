@@ -50,6 +50,7 @@
   ],
   "runtime_validated": true,
   "runtime_validation": {
+    "ane_program_budget": "each standard kernel read leaves about 10 programs in the ANE driver (totalPrograms +42 per proof run, flat across rejected exact-write loads); program creation fails with 0xe00002be (error 54) at 127 programs, after two proof runs and the Demo session on one boot; reboot recovers",
     "date": "2026-12-26",
     "device": "iPhone19,4 / 24B91034",
     "init": "KRW_API INIT ready capabilities=0xfef elapsed_ms=4211 (run 1), 3706 (run 2)",
