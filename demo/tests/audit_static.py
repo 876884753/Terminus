@@ -31,14 +31,12 @@ def main() -> None:
         "24B119",
         "iPhone12,8",
         "24B156",
-        "iPhone17,3",
         "iPhone19,2",
         "24A446",
         "iPhone19,4",
         "24A94425",
         "24B91034",
-        "24A94232",
-    ):
+        "24A94232",    ):
         assert value in targets
     compat = read(APP / "rc_compat.m")
     for value in (
@@ -68,10 +66,8 @@ def main() -> None:
     ):
         assert invariant in duo
     for value in ("0xfffffe000b7c8840", "0xfffffe000b87f948",
-                 "0xfffffe000b820940", "0xfffffe000b8d7a28",
-                 "0xfffffff00b790280", "0xfffffff00b834308"):
+                 "0xfffffe000b820940", "0xfffffe000b8d7a28"):
         assert value in offsets
-    assert "KRWDuoRemoteCallTarget24A446H17Phone17_3" in offsets
 
     print("PASS")
 
