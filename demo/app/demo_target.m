@@ -23,6 +23,10 @@ RCDemoTarget RCDemoCurrentTarget(NSString **machineOut, NSString **buildOut)
     if (machineOut) *machineOut = machine;
     if (buildOut) *buildOut = build;
 
+    if ([machine isEqualToString:@"iPhone12,1"] &&
+        [build isEqualToString:@"24B119"]) {
+        return RCDemoTargetLegacy24B119;
+    }
     if ([machine isEqualToString:@"iPhone12,8"] &&
         [build isEqualToString:@"24B156"]) {
         return RCDemoTargetLegacy24B156;

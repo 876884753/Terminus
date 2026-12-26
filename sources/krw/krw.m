@@ -3745,7 +3745,9 @@ static void KSLideLogToContext(void *opaque, const char *message) {
             // parser bookkeeping after loadModelData returns. Do not sample
             // the rearmed cache in that completion window.
             usleep(900 * 1000);
-            [self emit:@"KREAD REARM_SETTLE profile=iphone12,1-24B156 ms=900"];
+            [self emit:[NSString stringWithFormat:
+                @"KREAD REARM_SETTLE profile=%@ ms=900",
+                KRWTargetProfileName(_profile)]];
         }
         NSData *relayRearmed = resetCurrent && resetLast ?
             HostVMInfo64Copy(1, &hostReturn, &hostCount) : nil;
