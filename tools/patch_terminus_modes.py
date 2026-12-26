@@ -12,16 +12,16 @@ def marker(name: str) -> str:
 
 PATCHES = {
     "sources/krw/krw.m": [
-        ('_kaslrOnly = [NSProcessInfo.processInfo.arguments containsObject:@"--kaslr-only"];',
-         '_kaslrOnly = [NSProcessInfo.processInfo.arguments containsObject:@"--kaslr-only"]'
+        ('_kaslrOnly = [NSProcessInfo.processInfo.arguments\n            containsObject:@"--kaslr-only"];',
+         '_kaslrOnly = [NSProcessInfo.processInfo.arguments\n            containsObject:@"--kaslr-only"]'
          f' || {marker("terminus-kaslr-only")};'),
     ],
     "src/main.m": [
         ('BOOL kaslrOnly = [arguments containsObject:@"--kaslr-only"];',
          'BOOL kaslrOnly = [arguments containsObject:@"--kaslr-only"]'
          f' || {marker("terminus-kaslr-only")};'),
-        ('if (self.autoStarted || ![NSProcessInfo.processInfo.arguments containsObject:@"--auto"]) {',
-         'if (self.autoStarted || !([NSProcessInfo.processInfo.arguments containsObject:@"--auto"]'
+        ('if (self.autoStarted ||\n        ![NSProcessInfo.processInfo.arguments containsObject:@"--auto"]) {',
+         'if (self.autoStarted ||\n        !([NSProcessInfo.processInfo.arguments containsObject:@"--auto"]'
          f' || {marker("terminus-autorun")})) {{'),
     ],
 }
