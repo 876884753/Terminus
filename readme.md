@@ -124,9 +124,9 @@ The `iPhone19,2` / `24A446` profile is runtime-validated on iPhone 18 Pro. Its
 I/O proof and acknowledged bulk session were all verified on the exact build.
 
 The `iPhone18,2` / `24B156` profile was tested on iPhone 17 Pro Max for mapped
-kernel I/O and an acknowledged bulk session. Its exact-build RemoteCall offset
-table passed an explicitly gated UI-free `getpid()` call and SpringBoard overlay
-demonstration. See the [bring-up record](docs/IPHONE18_2_24B156.md); RemoteCall
+kernel I/O and an acknowledged bulk session. A gated local research build used
+its exact-build RemoteCall table for a UI-free `getpid()` call and SpringBoard
+overlay demonstration. See the [bring-up record](docs/IPHONE18_2_24B156.md); RemoteCall
 leaves boot-scoped exception state and requires a full reboot before another
 attempt. The upstream Demo UI is not enabled for this target by this profile.
 
