@@ -100,6 +100,7 @@ Terminus has been tested on these device/build pairs:
 | Device | iOS version | Build |
 | --- | --- | --- |
 | iPad mini (A17 Pro, `iPad16,1`) | 27.2.1 | `24B156` |
+| iPhone 15 Pro (`iPhone16,1`) | 27.0.1 | `24A446` |
 | iPhone 15 Pro Max (`iPhone16,2`) | 27.0.1 | `24A446` |
 | iPhone 11 (`iPhone12,1`) | 27.2.1 | `24B156` |
 | iPhone 11 Pro (`iPhone12,3`) | 27.2.1 | `24B156` |
@@ -129,6 +130,14 @@ It keeps the older 39-bit `0xfffffff...` kernel VA layout and runs the Duo
 RemoteCall path with the x1 24A446 thread offsets shifted by -0x10. RemoteCall
 and the overlay window were verified on the exact build (`getpid` returns 37,
 `overlay=PASS`).
+
+The `iPhone16,1` / `24A446` profile is runtime-validated on iPhone 15 Pro.
+Its exact kernelcache matches the iPhone 15 Pro Max build. Kernel read/write,
+unaligned cross-qword write, exact restore, and the API conformance probe
+passed on physical hardware. The Demo located SpringBoard through the PID
+hash, installed a repeating two-dimensional overlay animation, and verified
+thread-state restoration. This overlay route was observed in one successful
+run; reboot before another Demo run because the target handler is retained.
 
 ## Credits
 

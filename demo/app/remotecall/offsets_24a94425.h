@@ -242,7 +242,8 @@ static inline KRWDuoRemoteCallTarget KRWDuoRemoteCallCurrentTarget(void)
         } else if (KRWDuoSystemValueEquals("hw.machine", "iPhone19,2") &&
                    KRWDuoSystemValueEquals("kern.osversion", "24A446")) {
             target = KRWDuoRemoteCallTarget24A446;
-        } else if (KRWDuoSystemValueEquals("hw.machine", "iPhone16,2") &&
+        } else if ((KRWDuoSystemValueEquals("hw.machine", "iPhone16,1") ||
+                    KRWDuoSystemValueEquals("hw.machine", "iPhone16,2")) &&
                    KRWDuoSystemValueEquals("kern.osversion", "24A446")) {
             target = KRWDuoRemoteCallTarget24A446H18Phone16;
         } else {
@@ -275,7 +276,9 @@ KRWDuoRemoteCallOffsetsForCurrentTarget(void)
         static KRWDuoRemoteCallOffsets offsets;
         dispatch_once(&once, ^{
             offsets = kKRWDuoRemoteCallOffsets24A94425;
-            /* iPhone16,2 / 24A446.  The 24A446 AppleH16ANEInterface kext is
+            /* iPhone16,1 or iPhone16,2 / 24A446.  The shared kernelcache
+             * SHA-256 is 71d3232aff357cf0e26d7252230cbcbc366b1f48d902de3d7fa5c13feea6f243.
+             * The 24A446 AppleH16ANEInterface kext is
              * the H18-layout kext shared with the iPhone18,1 port, so the H18
              * thread geometry applies.  allproc follows the host_statistics64
              * data window; pid_hash is the matching 24A446 data slot.

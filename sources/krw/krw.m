@@ -254,8 +254,11 @@ static BOOL UsesComposedExactWrite(const KRWTargetProfile *profile) {
 }
 
 static BOOL ProfileAcceptsCompletedModelLoad(const KRWTargetProfile *profile) {
-    return profile && profile->machine &&
-        strcmp(profile->machine, "iPhone16,2") == 0;
+    return profile && profile->machine && profile->build &&
+        (strcmp(profile->machine, "iPhone16,1") == 0 ||
+         strcmp(profile->machine, "iPhone16,2") == 0) &&
+        strcmp(profile->build, "24A446") == 0 &&
+        profile->zeroMapCount == 2;
 }
 
 static NSString *ComposedExactWriteRoute(const KRWTargetProfile *profile) {
