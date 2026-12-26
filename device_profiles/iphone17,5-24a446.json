@@ -66,5 +66,39 @@
   },
   "schema": 1,
   "status": "runtime-validated",
-  "templates_validated": true
+  "templates_validated": true,
+  "remotecall": {
+    "path": "Duo (krw_duo_remote_call)",
+    "target": "KRWDuoRemoteCallTarget24A446H17Phone17_5",
+    "layout": "39-bit 0xfffffff... kernel VA",
+    "offsets": {
+      "allproc": "0xfffffff00b79c280",
+      "pid_hash_descriptor": "0xfffffff00b840308",
+      "proc_name": "0x55c",
+      "proc_pid_hash_link": "0xa0",
+      "proc_task": "0x768",
+      "task_itk_space": "0x310",
+      "task_threads": "0x50",
+      "task_exc_guard": "0x614",
+      "thread_task_threads": "0x408",
+      "thread_t_tro": "0x418",
+      "thread_ro_task": "0x28",
+      "thread_mutex_lck_mtx_data": "0x440",
+      "thread_ctid": "0x4f0",
+      "thread_ipc_active": "0x433",
+      "thread_ast": "0x434",
+      "thread_mach_exc_os_reason": "0x3b8",
+      "thread_mach_exc_type": "0x3bc",
+      "thread_mach_exc_code": "0x3c0",
+      "thread_mach_exc_subcode": "0x3c8"
+    },
+    "runtime_validation": {
+      "date": "2026-12-26",
+      "getpid": "37",
+      "overlay": "PASS",
+      "restore": "verified=1",
+      "result": "RC DUO PASS function=remote-call pid=37 thread=0xffffffe18d62b830 restore=state,fields,task-guard handler=retained replaceable_same_boot=1",
+      "cleanup": "target_handler_retained=1 reboot_required=1"
+    }
+  }
 }

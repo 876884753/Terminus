@@ -83,8 +83,9 @@ static const uint64_t kDuoUserVAMask = 0x7fffffffffULL;
  * wrong width turns a ptrauth-signed pointer into a non-kernel value:
  * 0x43b4d965fc689380 -> 39-bit 0xffffffe5fc689380 (valid), 42-bit 0x165fc689380. */
 static BOOL RCIsOldKernelVALayout(void) {
-    return KRWDuoRemoteCallCurrentTarget() ==
-        KRWDuoRemoteCallTarget24A446H18Phone16;
+    KRWDuoRemoteCallTarget target = KRWDuoRemoteCallCurrentTarget();
+    return target == KRWDuoRemoteCallTarget24A446H18Phone16 ||
+        target == KRWDuoRemoteCallTarget24A446H17Phone17_5;
 }
 static uint64_t RCVAMask(void) {
     return RCIsOldKernelVALayout() ? 0x7fffffffffULL : kDuoVAMask;
