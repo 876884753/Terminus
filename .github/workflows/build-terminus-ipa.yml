@@ -1,0 +1,73 @@
+name: Build unsigned Terminus IPA
+
+on:
+  workflow_dispatch:
+    inputs:
+      arch:
+        description: "ARCHS value"
+        default: arm64e
+        type: string
+      autorun:
+        description: "Patch main.m so the proof runs on launch (no --auto arg needed)"
+        default: false
+        type: boolean
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select an Xcode with the iOS 27 SDK
+        run: |
+          ls /Applications | grep '^Xcode' || true
+          for p in /Applications/Xcode_27*.app; do
+            [ -d "$p" ] && sudo xcode-select -s "$p" && break
+          done
+          xcodebuild -version
+          xcodebuild -showsdks | grep -i iphoneos
+
+      - name: (optional) auto-run the proof on launch
+        if: inputs.autorun
+        run: |
+          sed -i '' 's/if (self.autoStarted || !\[NSProcessInfo.processInfo.arguments containsObject:@"--auto"\]) {/if (self.autoStarted) {/' src/main.m
+          grep -n 'autoStarted' src/main.m
+
+      - name: Build Terminus (unsigned)
+        run: |
+          xcodebuild \
+            -project Terminus.xcodeproj \
+            -target Terminus \
+            -configuration Release \
+            -sdk iphoneos \
+            ARCHS=${{ inputs.arch || 'arm64e' }} \
+            ONLY_ACTIVE_ARCH=NO \
+            CONFIGURATION_BUILD_DIR="$PWD/out" \
+            OBJROOT="$PWD/obj" \
+            SYMROOT="$PWD/sym" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            build
+
+      - name: Verify the bundle
+        run: |
+          ls -l out/Terminus.app
+          lipo -info out/Terminus.app/Terminus
+          ls out/Terminus.app | grep -E '\.hwx$'
+          plutil -p out/Terminus.app/Info.plist | grep -E 'CFBundleIdentifier|MinimumOSVersion'
+
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R out/Terminus.app Payload/
+          zip -qry "Terminus-unsigned-${GITHUB_SHA::7}.ipa" Payload
+          ls -lh *.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Terminus-unsigned-ipa
+          path: "*.ipa"
