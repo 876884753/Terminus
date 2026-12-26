@@ -33,6 +33,7 @@ def main() -> None:
         "24A446",
         "iPhone19,4",
         "24A94425",
+        "iPhone18,1",
     ):
         assert value in targets
     assert "RCDemoTargetUnsupported" in runner
