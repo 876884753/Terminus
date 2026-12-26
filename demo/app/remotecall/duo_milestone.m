@@ -639,22 +639,13 @@ static BOOL RCIsKernelPointer(uint64_t value) {
 
 static uint64_t RCPointerForAccess(uint64_t raw) {
     if (!raw) return 0;
-    if (RCIsOldKernelVALayout()) {
-        /* The 39-bit A17/A18 targets use ptrauth tags that must be stripped
-         * before the value is used as a KRW address.  Letting a signed
-         * pointer such as 0xf0fffe019eff4580 through made the following
-         * read fault at that signed address. */
-        uint64_t canonical = RCCanonicalize(raw);
-        if (!RCIsKernelPointer(canonical)) return 0;
-        return canonical;
-    }
-    /* The 42-bit H18 targets use tagged kernel heap pointers.  Stripping
-     * the tag made the KRW copyout fault with "Kernel tag check fault"
-     * during the iPhone18,2 / 24A446 Demo RemoteCall.  Preserve the tag
-     * as the pre-PR15 H18 path did. */
-    if (RCIsKernelPointer(raw)) return raw;
+    /* Always strip the ptrauth/tag bits before the value is used as an
+     * address.  The old tag-tolerant RCIsKernelPointer let signed pointers
+     * such as 0xf0fffe019eff4580 through unchanged, and the following krw
+     * read then faulted at that signed address. */
     uint64_t canonical = RCCanonicalize(raw);
-    return (canonical & ~kDuoTagMask) | (raw & kDuoTagMask);
+    if (!RCIsKernelPointer(canonical)) return 0;
+    return canonical;
 }
 
 BOOL RCDuoWorkerIsKernelPointer(uint64_t value) {
