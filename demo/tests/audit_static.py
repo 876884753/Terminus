@@ -36,7 +36,7 @@ def main() -> None:
         "iPhone19,4",
         "24A94425",
         "24B91034",
-    ):
+        "24A94232",    ):
         assert value in targets
     compat = read(APP / "rc_compat.m")
     for value in (
