@@ -31,6 +31,7 @@ def main() -> None:
         "24B119",
         "iPhone12,8",
         "24B156",
+        "iPhone18,2",
         "iPhone17,3",
         "iPhone19,2",
         "24A446",
@@ -71,6 +72,7 @@ def main() -> None:
                  "0xfffffe000b820940", "0xfffffe000b8d7a28",
                  "0xfffffff00b790280", "0xfffffff00b834308"):
         assert value in offsets
+    assert "KRWDuoRemoteCallTarget24A446H18" in offsets
     assert "KRWDuoRemoteCallTarget24A446H17Phone17_3" in offsets
 
     print("PASS")
