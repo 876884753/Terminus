@@ -2,15 +2,6 @@ name: Build unsigned Terminus IPA
 
 on:
   workflow_dispatch:
-    inputs:
-      arch:
-        description: "ARCHS value"
-        default: arm64e
-        type: string
-      autorun:
-        description: "Patch main.m so the proof runs on launch (no --auto arg needed)"
-        default: false
-        type: boolean
   push:
     branches: [main]
 
@@ -26,45 +17,43 @@ jobs:
           for p in /Applications/Xcode_27*.app; do
             [ -d "$p" ] && sudo xcode-select -s "$p" && break
           done
-          xcodebuild -version
-          xcodebuild -showsdks | grep -i iphoneos
+          xcodebuild -version && xcodebuild -showsdks | grep -i iphoneos
+          # krw.m has _Static_assert(sizeof(vm_statistics64_data_t) == 0x1a0) and
+          # HOST_VM_INFO64_COUNT == 0x68; an older SDK fails the compile here.
 
-      - name: (optional) auto-run the proof on launch
-        if: inputs.autorun
+      - name: Repo self-audit (template hashes, plumbing asserts)
+        run: python3 tests/audit_static.py
+
+      - name: Patch mode markers
+        run: python3 tools/patch_terminus_modes.py
+
+      - name: Check the profile row
         run: |
-          sed -i '' 's/if (self.autoStarted || !\[NSProcessInfo.processInfo.arguments containsObject:@"--auto"\]) {/if (self.autoStarted) {/' src/main.m
-          grep -n 'autoStarted' src/main.m
+          grep -q 'iphone18,2-24A446' sources/krw/target_profile.m || {
+            echo "::error::profile row missing"; exit 1; }
 
       - name: Build Terminus (unsigned)
         run: |
           xcodebuild \
-            -project Terminus.xcodeproj \
-            -target Terminus \
-            -configuration Release \
-            -sdk iphoneos \
-            ARCHS=${{ inputs.arch || 'arm64e' }} \
-            ONLY_ACTIVE_ARCH=NO \
-            CONFIGURATION_BUILD_DIR="$PWD/out" \
-            OBJROOT="$PWD/obj" \
-            SYMROOT="$PWD/sym" \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" \
-            DEVELOPMENT_TEAM="" \
+            -project Terminus.xcodeproj -target Terminus \
+            -configuration Release -sdk iphoneos \
+            ARCHS=arm64e ONLY_ACTIVE_ARCH=NO \
+            CONFIGURATION_BUILD_DIR="$PWD/out" OBJROOT="$PWD/obj" SYMROOT="$PWD/sym" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" \
             build
 
-      - name: Verify the bundle
+      - name: Bundle the kernelcache (no pbxproj edit)
         run: |
-          ls -l out/Terminus.app
-          lipo -info out/Terminus.app/Terminus
-          ls out/Terminus.app | grep -E '\.hwx$'
-          plutil -p out/Terminus.app/Info.plist | grep -E 'CFBundleIdentifier|MinimumOSVersion'
+          test -f resources/kernelcache.iphone18,2-24A446 && \
+            cp resources/kernelcache.iphone18,2-24A446 out/Terminus.app/ || \
+            echo "::warning::no bundled kernelcache; cold run will need network"
+          ls out/Terminus.app | grep -E '\.hwx$|kernelcache'
 
       - name: Package IPA
         run: |
-          mkdir -p Payload
-          cp -R out/Terminus.app Payload/
-          zip -qry "Terminus-unsigned-${GITHUB_SHA::7}.ipa" Payload
+          mkdir -p Payload && cp -R out/Terminus.app Payload/
+          zip -qry "Terminus-unsigned-iphone18,2-24A446.ipa" Payload
           ls -lh *.ipa
 
       - uses: actions/upload-artifact@v4
