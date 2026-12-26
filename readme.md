@@ -123,6 +123,13 @@ The `iPhone19,2` / `24A446` profile is runtime-validated on iPhone 18 Pro. Its
 `arm64e.x1` kernel layout, H18 carrier planes, scratch window, standard kernel
 I/O proof and acknowledged bulk session were all verified on the exact build.
 
+The `iPhone18,1` / `24B156` profile was tested on iPhone 17 Pro for mapped
+kernel I/O and an acknowledged bulk session. A gated local research build used
+its exact-build RemoteCall table for a UI-free `getpid()` call and SpringBoard
+overlay demonstration. See the [bring-up record](docs/IPHONE18_1_24B156.md); RemoteCall
+leaves boot-scoped exception state and requires a full reboot before another
+attempt. The upstream Demo UI is not enabled for this target by this profile.
+
 ## Credits
 
 - [0xjohnny](https://x.com/0xjohnny) for developing the ANE kernel exploit.
