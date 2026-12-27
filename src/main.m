@@ -94,6 +94,10 @@ static NSString *SystemValue(const char *name)
 {
     self.output.text = [self.output.text stringByAppendingFormat:@"%@\n", line];
     [self.output scrollRangeToVisible:NSMakeRange(self.output.text.length, 0)];
+    // Mirror the on-screen transcript to stdout so `devicectl device process
+    // launch --console` can capture proof output without reading the screen.
+    fprintf(stdout, "%s\n", line.UTF8String);
+    fflush(stdout);
 }
 
 - (void)flushLogs
