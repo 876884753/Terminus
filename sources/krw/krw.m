@@ -2504,7 +2504,11 @@ static void KSLideLogToContext(void *opaque, const char *message) {
         _profile->zeroMapCount == 1 && !result.exceptionRaised &&
         result.loaded && result.programHandle != 0 &&
         result.numInputs == 8 && result.numOutputs == 1 && !result.loadError;
-    BOOL completed = h12Completed || [self acceptsCompletedModelLoad:result];
+    const BOOL s6Completed = _profile->hwxCPUSubtype == 6 &&
+        _profile->zeroMapCount == 1 && !result.exceptionRaised &&
+        result.loaded && result.programHandle != 0 &&
+        result.numInputs == 10 && result.numOutputs == 1 && !result.loadError;
+    BOOL completed = h12Completed || s6Completed || [self acceptsCompletedModelLoad:result];
     if (!completed &&
         ![self expectedFailResult:result op:@"zero64" error:error]) return NO;
     if (loadResult) *loadResult = result;
@@ -2598,7 +2602,11 @@ static void KSLideLogToContext(void *opaque, const char *message) {
     BOOL h18Completed = _profile->zeroMapCount == 2 &&
         !result.exceptionRaised && result.loaded && result.programHandle != 0 &&
         result.numInputs == 7 && result.numOutputs == 1;
-    BOOL completed = h18Completed || [self acceptsCompletedModelLoad:result];
+    const BOOL s6Completed = _profile->hwxCPUSubtype == 6 &&
+        _profile->zeroMapCount == 1 && !result.exceptionRaised &&
+        result.loaded && result.programHandle != 0 &&
+        result.numInputs == 7 && result.numOutputs == 1;
+    BOOL completed = h18Completed || s6Completed || [self acceptsCompletedModelLoad:result];
     if (!completed &&
         ![self expectedFailResult:result op:@"write64_max" error:error]) return NO;
     if (loadResult) *loadResult = result;
@@ -3209,7 +3217,11 @@ static void KSLideLogToContext(void *opaque, const char *message) {
         _profile->zeroMapCount == 2 && result &&
         !result.exceptionRaised && result.loaded && result.programHandle != 0 &&
         result.numInputs == 16 && result.numOutputs == 2 && !result.loadError;
-    BOOL completed = h18Completed || [self acceptsCompletedModelLoad:result];
+    const BOOL s6Completed = _profile->hwxCPUSubtype == 6 &&
+        _profile->zeroMapCount == 1 && result &&
+        !result.exceptionRaised && result.loaded && result.programHandle != 0 &&
+        result.numInputs == 16 && result.numOutputs == 2 && !result.loadError;
+    BOOL completed = h18Completed || s6Completed || [self acceptsCompletedModelLoad:result];
     if (!result || (!completed &&
         ![self expectedFailResult:result op:@"write64_exact" error:error])) {
         _exactScratchReady = NO;
