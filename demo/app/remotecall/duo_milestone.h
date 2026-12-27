@@ -12,6 +12,8 @@ FOUNDATION_EXPORT BOOL krw_duo_remotecall_milestone_is_supported(void);
 FOUNDATION_EXPORT BOOL RCDuoWorkerIsKernelPointer(uint64_t value);
 FOUNDATION_EXPORT uint64_t RCDuoWorkerCanonicalizePointer(uint64_t raw);
 
+/// Shared wall-clock/pid/tid prefix for Demo.log and worker.log.
+FOUNDATION_EXPORT NSString *RCDuoLogPrefix(void);
 /// Checks that PACIA signs a pointer in this app process without kernel I/O.
 FOUNDATION_EXPORT BOOL krw_duo_pac_self_test(
     uint64_t * _Nullable signedValue, NSError **error);
