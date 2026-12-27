@@ -17,6 +17,7 @@ Terminus has been tested on these device/build pairs:
 | Device | iOS version | Build |
 | --- | --- | --- |
 | iPad mini (A17 Pro, `iPad16,1`) | 27.2.1 | `24B156` |
+| iPad Pro 12.9-inch (6th gen, M2, `iPad14,5`) | 27.0.1 | `24A446` |
 | iPhone 11 (`iPhone12,1`) | 27.2.1 | `24B156` |
 | iPhone 11 Pro (`iPhone12,3`) | 27.2.1 | `24B156` |
 | iPhone SE (2nd generation, `iPhone12,8`) | 27.0.1 | `24A446` |
@@ -39,6 +40,11 @@ before ANE initialization.
 The `iPhone19,2` / `24A446` profile is runtime-validated on iPhone 18 Pro. Its
 `arm64e.x1` kernel layout, H18 carrier planes, scratch window, standard kernel
 I/O proof and acknowledged bulk session were all verified on the exact build.
+
+The `iPad14,5` / `24A446` profile is runtime-validated on iPad Pro 12.9-inch
+(6th generation, M2). Its H14 ANE subtype uses the H18 carrier planes, trace-ring
+scratch and standard kernel I/O proof (`KRW_API PROBE PASS`, capabilities
+`0xbff`). The KREAD result matched the offline kernelcache.
 
 ## ANE parser bug
 
