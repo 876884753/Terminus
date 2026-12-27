@@ -185,6 +185,14 @@ the same A18 H17 carrier plan as the validated iPhone17,5 route, but no
 hardware proof has been recorded for this device yet. See the
 [bring-up record](docs/IPHONE17_3_24A446.md).
 
+The `iPhone18,1` / `24B156` profile was tested on iPhone 17 Pro for mapped
+kernel I/O and an acknowledged bulk session. The Demo app recognizes
+iPhone18,1 / 24B156 and routes it through the modern `RunDuo` path for a
+`getpid()` RemoteCall and a SpringBoard overlay, reusing the existing carriers
+(no new project resource). See the [bring-up record](docs/IPHONE18_1_24B156.md);
+RemoteCall leaves boot-scoped exception state and requires a full reboot before
+another attempt.
+
 ## Credits
 
 - [0xjohnny](https://x.com/0xjohnny) for developing the ANE kernel exploit.

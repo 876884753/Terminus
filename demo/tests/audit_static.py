@@ -81,6 +81,8 @@ def main() -> None:
     for value in ("0xfffffe000b780840", "0xfffffe000b837948",
                   "0xfffffe0007ee0d88"):
         assert value in offsets
+    assert "iPhone18,1" in targets
+    assert "RCDemoTargetDuo24B156H18" in runner
     print("PASS")
 
 

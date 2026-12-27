@@ -10,6 +10,7 @@ typedef NS_ENUM(NSUInteger, RCDemoTarget) {
     RCDemoTargetX1Phone24A446,
     RCDemoTargetDuo24B91034,
     RCDemoTargetX1PhoneProMax24A446,
+    RCDemoTargetDuo24B156H18,
 };
 
 FOUNDATION_EXPORT RCDemoTarget RCDemoCurrentTarget(
