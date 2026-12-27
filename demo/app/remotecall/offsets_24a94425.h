@@ -221,6 +221,7 @@ typedef enum {
     KRWDuoRemoteCallTarget24A446H18Phone16,
     KRWDuoRemoteCallTarget24A446H17Phone17_5,
     KRWDuoRemoteCallTarget24A446H17Phone17_3,
+    KRWDuoRemoteCallTarget24A446ProMax,
 } KRWDuoRemoteCallTarget;
 
 static inline int KRWDuoSystemValueEquals(const char *name,
@@ -271,6 +272,9 @@ static inline KRWDuoRemoteCallTarget KRWDuoRemoteCallCurrentTarget(void)
         } else if (KRWDuoSystemValueEquals("hw.machine", "iPhone17,3") &&
                    KRWDuoSystemValueEquals("kern.osversion", "24A446")) {
             target = KRWDuoRemoteCallTarget24A446H17Phone17_3;
+        } else if (KRWDuoSystemValueEquals("hw.machine", "iPhone19,3") &&
+                   KRWDuoSystemValueEquals("kern.osversion", "24A446")) {
+            target = KRWDuoRemoteCallTarget24A446ProMax;
         } else {
             target = KRWDuoRemoteCallTargetUnsupported;
         }
@@ -513,6 +517,17 @@ KRWDuoRemoteCallOffsetsForCurrentTarget(void)
         if (TerminusResolvedProcTaskOffset) offsets.proc_task = TerminusResolvedProcTaskOffset;
         if (TerminusResolvedThreadTROOffset) offsets.thread_t_tro = TerminusResolvedThreadTROOffset;
         if (TerminusResolvedThreadROTaskOffset) offsets.thread_ro_task = TerminusResolvedThreadROTaskOffset;
+        return &offsets;
+    }
+    if (target == KRWDuoRemoteCallTarget24A446ProMax) {
+        static dispatch_once_t once;
+        static KRWDuoRemoteCallOffsets offsets;
+        dispatch_once(&once, ^{
+            offsets = kKRWDuoRemoteCallOffsets24A94425;
+            offsets.allproc = UINT64_C(0xfffffe000b780840);
+            offsets.pid_hash_descriptor = UINT64_C(0xfffffe000b837948);
+            offsets.platform_task_policy = UINT64_C(0xfffffe0007ee0d88);
+        });
         return &offsets;
     }
     return NULL;

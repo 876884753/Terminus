@@ -1045,6 +1045,85 @@ static const KRWTargetProfile kProfiles[] = {
         .zeroMapCount = 2,
     },
     {
+        // A20 Pro (iPhone19,3) on 27.0.1.  Every kernel address below comes
+        // from the exact 24A446 arm64e.x1 release kernelcache
+        // (kernelcache.release.v64).  XNU and the H16 ANE driver are the same
+        // binaries as iPhone19,2/24A446 (identical LC_UUID), but the device's
+        // kernelcollection is laid out differently: the kernel's __DATA and the
+        // writable prelink tail sit 0x48000 lower and its __TEXT_EXEC 0x50000
+        // lower, so none of the 24A446 iPhone19,2 addresses carry over.  The
+        // driver also carries 19 patched words in its start/stop and power
+        // management code; the parser path the carriers depend on is unchanged.
+        // host_statistics64 cache table at 0xfffffe000b6f8100, stride 0x28;
+        // the same flavor dispatch selects slot 7 for flavor 3, slot 2 for
+        // flavor 5 and slot 1 for HOST_VM_INFO64, with the same backing
+        // buffers and counts.  The scratch window is the final 0x3000 bytes
+        // of anonymous writable padding after tmpfs.__DATA and before
+        // __LINKINFO: zero-filled, with no rebase target or code reference.
+        // The H16 ANE parser's complete caller chain retains the H18 carrier
+        // geometry: x26 at planes 237/238 for reads, x24 at 93/94 for UMAX,
+        // and x29 at 105/106 for the bounded zero store.
+        .identifier = "iphone19,3-24A446",
+        .machine = "iPhone19,3",
+        .build = "24A446",
+        .capabilities = KRWCapabilityBootKCRead |
+            KRWCapabilityBootKCWrite |
+            KRWCapabilityUnalignedBufferIO |
+            KRWCapabilityExactRelayRestore |
+            KRWCapabilityTransientZeroWrite |
+            KRWCapabilityArbitraryMappedRead |
+            KRWCapabilityArbitraryMappedWrite |
+            KRWCapabilityCrossQwordIO |
+            KRWCapabilityCrossPageIO |
+            KRWCapabilityNeighborPreserving |
+            KRWCapabilityPersistentLifecycle,
+        .staticKernelBase = 0xfffffe000700c000ULL,
+        .imageSize = 0x4998000ULL,
+        .traceRingBase = 0xfffffe000b95d458ULL,
+        .traceRingCounter = 0xfffffe000b975458ULL,
+        // Final three page-aligned, zero-filled and unreferenced pages of the
+        // anonymous writable prelink tail immediately before __LINKINFO.
+        .scratchBase = 0xfffffe000b9a1000ULL,
+        .scratchSize = 0x3000ULL,
+        .textExecBase = 0xfffffe000ab2c000ULL,
+        .textExecProbeSize = 0x100000ULL,
+        .hostVMInfo64ControlBase = 0xfffffe000b6f8128ULL,
+        .hostVMInfo64DataBase = 0xfffffe000b7f9030ULL,
+        .hostVMInfo64Size = 0x1a0,
+        .bulkReadControlBase = 0xfffffe000b6f8218ULL,
+        .bulkReadDataBase = 0xfffffe000b7f92ccULL,
+        .bulkReadFlavor = 3,
+        .bulkReadCount = 4,
+        .bulkReadAckControlBase = 0xfffffe000b6f8150ULL,
+        .bulkReadAckDataBase = 0xfffffe000b7f91d0ULL,
+        .bulkReadAckFlavor = 5,
+        .bulkReadAckCount = 12,
+        .readPostObjectLinkOffset = 0x2710,
+        .readSinkLowPlane = 237,
+        .readSinkHighPlane = 238,
+        .hwxCPUSubtype = 11,
+        .readTemplate = "read_template",
+        .readTemplateSize = 65536,
+        .readTemplateSHA256 =
+            "40105d616b233d7cc629b5ab58f213d419ae00c2840d3d5771ce337b08cb1e24",
+        .writeTemplate = "write_max_template",
+        .writeTemplateSize = 81920,
+        .writeTemplateSHA256 =
+            "e42142a4703dc6f575eda8ce3b3044a77a4b35b51b22a731455c3585d188e280",
+        .writeLowPlane = 93,
+        .writeHighPlane = 94,
+        .exactBindVectorOffset = 0x160,
+        .exactWriteTemplate = "write_exact6_template",
+        .exactWriteTemplateSize = 81920,
+        .exactWriteTemplateSHA256 =
+            "8c176a4379c7c7ad30558ba5452c3f1f573f7b3bb430ddff48ae14a08cc8b636",
+        .zeroTemplate = "zero_h18_template",
+        .zeroTemplateSize = 81920,
+        .zeroTemplateSHA256 =
+            "c12e9328a4a7a0c16a402ad9a9706ba77c3a480853ebaab8f4db116c8747b83d",
+        .zeroMapCount = 2,
+    },
+    {
         .identifier = "iphone19,4-24A94425",
         .machine = "iPhone19,4",
         .build = "24A94425",

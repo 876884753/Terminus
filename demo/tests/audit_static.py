@@ -41,6 +41,7 @@ def main() -> None:
         "24A94232",
     ):
         assert value in targets
+    assert "iPhone19,3" in targets
     compat = read(APP / "rc_compat.m")
     for value in (
         "0xfffffff00acc0200ULL",
@@ -75,6 +76,11 @@ def main() -> None:
     assert "KRWDuoRemoteCallTarget24A446H18" in offsets
     assert "KRWDuoRemoteCallTarget24A446H17Phone17_3" in offsets
 
+    # iPhone19,3 / 24A446: same XNU as iPhone19,2, kernel __DATA 0x48000 lower
+    # and kernel __DATA_CONST 0x4000 lower.
+    for value in ("0xfffffe000b780840", "0xfffffe000b837948",
+                  "0xfffffe0007ee0d88"):
+        assert value in offsets
     print("PASS")
 
 

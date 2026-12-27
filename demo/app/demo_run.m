@@ -150,7 +150,8 @@ void RemoteCallRun(void (^phase)(DemoPhase))
 
         BOOL x1RemoteCall = target == RCDemoTargetDuo24A94425 ||
             target == RCDemoTargetX1Phone24A446 ||
-            target == RCDemoTargetDuo24B91034;
+            target == RCDemoTargetDuo24B91034 ||
+            target == RCDemoTargetX1PhoneProMax24A446;
         BOOL passed = x1RemoteCall ? RunDuo(report) :
             RunLegacy(info, target, report);
         report(passed ? DemoPhaseDone : DemoPhaseFailed);
