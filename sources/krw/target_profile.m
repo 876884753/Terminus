@@ -266,10 +266,13 @@ static const KRWTargetProfile kProfiles[] = {
         .zeroMapCount = 1,
     },
     {
-        // iPhone 16 (iPhone17,3) on 27.0.1 24A446. Kernel addresses and ANE
-        // geometry come from the exact release kernelcache. The H17 carrier
-        // plan mirrors the hardware-validated iPhone17,5/A18 24A446 route;
-        // this exact device is a static candidate until a hardware proof runs.
+        // iPhone17,3 on 27.0.1.  Every kernel address below comes from the
+        // exact 24A446 release kernelcache.  Its H16 ANE driver maps
+        // ane-type 0x200 to HWX subtype 9 (h17), and the complete caller
+        // chain matches the H18 carrier geometry: x26 at planes 237/238 for
+        // reads, x24 at 93/94 for UMAX, and x29 at 105/106 for the bounded
+        // zero store.  The read carrier is read_s9_template and the zero
+        // carrier is the H18 model retargeted to 9 (zero_s9_h18).
         .identifier = "iphone17,3-24A446",
         .machine = "iPhone17,3",
         .build = "24A446",
@@ -288,7 +291,10 @@ static const KRWTargetProfile kProfiles[] = {
         .imageSize = 0x4994000ULL,
         .traceRingBase = 0xfffffff00b95ca80ULL,
         .traceRingCounter = 0xfffffff00b974a80ULL,
-        .scratchBase = 0xfffffff00b958c00ULL,
+        // Final page-aligned 0x3000 bytes of the kernel __KLDDATA segment,
+        // after __bss.  This is the only writable fileset segment tail on this
+        // kernel with at least 0x3000 bytes of unreferenced padding.
+        .scratchBase = 0xfffffff00b701000ULL,
         .scratchSize = 0x3000ULL,
         .textExecBase = 0xfffffff00ab48000ULL,
         .textExecProbeSize = 0x100000ULL,
