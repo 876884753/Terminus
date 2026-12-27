@@ -2261,7 +2261,7 @@ static const KRWTargetProfile kProfiles[] = {
             KRWCapabilityBootKCWrite |
             KRWCapabilityUnalignedBufferIO |
             KRWCapabilityExactRelayRestore |
-            KRWCapabilityTransientZeroWrite |
+            KRWCapabilityNoTargetZero |
             KRWCapabilityArbitraryMappedRead |
             KRWCapabilityArbitraryMappedWrite |
             KRWCapabilityCrossQwordIO |

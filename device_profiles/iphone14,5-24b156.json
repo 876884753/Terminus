@@ -1,5 +1,7 @@
 {
   "addresses": {
+    "aperture_count_pointer": "0xfffffff007c6f678",
+    "aperture_table_pointer": "0xfffffff007c6f680",
     "bulk_read_ack_control_base": "0xfffffff00ad2c118",
     "bulk_read_ack_data_base": "0xfffffff00adba7f0",
     "bulk_read_control_base": "0xfffffff00ad2c1e0",
@@ -8,8 +10,10 @@
     "host_vm_info64_data_base": "0xfffffff00adba650",
     "host_vm_info64_size": "0x1a0",
     "image_size": "0x3f80000",
+    "pid_hash_descriptor": "0xfffffff00adf42d8",
     "scratch_base": "0xfffffff00af61dd0",
     "scratch_size": "0x3000",
+    "socket_debug": "0xfffffff00adb4478",
     "static_kernel_base": "0xfffffff00700c000",
     "text_exec_base": "0xfffffff00a1ec000",
     "text_exec_probe_size": "0x100000",
