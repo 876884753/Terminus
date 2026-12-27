@@ -16,6 +16,8 @@ TEMPLATES = {
     "zero_template.hwx": "2b75edc7f48c90260ede274c2934d835d4e3f9b918fd11e82a9aca9c5af44d63",
     "zero_h12_template.hwx": "f2bd0dbb4838a10763c8ba381cbedc551528b7c7dc40f285e0e1fd6e2fad16dc",
     "zero_h18_template.hwx": "c12e9328a4a7a0c16a402ad9a9706ba77c3a480853ebaab8f4db116c8747b83d",
+    "read_s6_template.hwx": "51f58675461f9581c129241d1a24dd031802d291e31c96b8470df7eb5407ba9a",
+    "zero_s6_template.hwx": "033b23a9b4f4d9cca3fd2621b0ffca87e0aa706f16e91f66a9d2d991206ff931",
 }
 
 
@@ -34,6 +36,7 @@ def main() -> None:
         ("iPhone12,3", "24B156"),
         ("iPhone12,8", "24B156"),
         ("iPhone12,8", "24A446"),
+        ("iPhone15,2", "24A446"),
         ("iPhone19,2", "24A446"),
         ("iPhone19,4", "24A94425"),
         ("iPhone19,4", "24C65"),
@@ -69,10 +72,18 @@ def main() -> None:
     assert "leak.c in Sources" in project
     assert "grabkernel.m in Sources" in project
 
+    s6_start = profiles.index('.identifier = "iphone15,2-24A446"')
+    s6_profile = profiles[s6_start:profiles.index("    },", s6_start)]
+    assert "KRWCapabilityTransientZeroWrite" in s6_profile
+    assert "KRWCapabilityNoTargetZero" not in s6_profile
+
     engine = read(KRW / "krw.m")
     readme = read(ROOT / "readme.md")
     assert "- (BOOL)prefersBulkProof" in engine
     assert "return UsesH12NativeReadCarrier(_profile);" in engine
+    assert "result.numInputs == 10 && result.numOutputs == 1" in engine
+    assert "result.numInputs == 7 && result.numOutputs == 1" in engine
+    assert "result.numInputs == 16 && result.numOutputs == 2" in engine
     assert '#import "kaslr_slide.h"' in engine
     assert "kslide_resolve(" in engine
     assert "https://x.com/ecc521" in readme
