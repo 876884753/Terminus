@@ -10361,8 +10361,11 @@ static BOOL RCRunDuoRemoteCall(BOOL runOverlay,
         goto cleanup;
     }
     if (KRWDuoRemoteCallCurrentTarget() ==
-            KRWDuoRemoteCallTarget24A446H18Phone14) {
-        /* The A15's exact 64-bit option write loads a fresh maxq model and
+            KRWDuoRemoteCallTarget24A446H18Phone14 ||
+        KRWDuoRemoteCallCurrentTarget() ==
+            KRWDuoRemoteCallTarget24A437H17Phone17_1) {
+        /* The A15's (and the A18/H17's) exact 64-bit option write loads a
+         * fresh maxq model and
          * leaves it resident for the 1.5 s visibility timeout. Keeping the
          * bulk read session open makes every exception-reply write use the
          * observed (readback-verified) route with immediate unload, so the
