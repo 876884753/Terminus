@@ -17,3 +17,8 @@ typedef NS_ENUM(NSInteger, DemoPhase) {
 /// overlay demo.  Executes on a background queue; the block is called on that
 /// queue and must hop to the main queue itself.
 void RemoteCallRun(void (^phase)(DemoPhase phase));
+
+/// SpringBoard overlay animation switch. Default YES. When NO the overlay is a
+/// still image (no CoreAnimation objects are added to its layer).
+void KRWDuoSetOverlayAnimated(BOOL animated);
+BOOL KRWDuoOverlayAnimated(void);

@@ -72,6 +72,16 @@ _Static_assert(sizeof(RCDuoProcBSDInfo) == 136,
                "unexpected proc_bsdinfo ABI");
 extern int proc_pidinfo(int, int, uint64_t, void *, int);
 
+/* App-controlled switch: when NO the overlay is installed as a still
+ * image (no CABasicAnimation is added to the layer). */
+static BOOL gKRWDuoOverlayAnimated = YES;
+void KRWDuoSetOverlayAnimated(BOOL animated) {
+    gKRWDuoOverlayAnimated = animated;
+}
+BOOL KRWDuoOverlayAnimated(void) {
+    return gKRWDuoOverlayAnimated;
+}
+
 static NSString *const KRWDuoRCErrorDomain = @"com.0xjohnny.krw.duo-rc";
 
 static const uint64_t kDuoVAMask = 0x3ffffffffffULL;
@@ -9673,11 +9683,12 @@ static BOOL RCDuoRunOverlay(
                 pendingActive, objcMsgSend, animation,
                 "setAutoreverses:", 1, 1, 0, 0, 0,
                 NULL, logger, error) ||
-            !RCDuoRemoteMessage(signer, targetThread,
+            (gKRWDuoOverlayAnimated &&
+             !RCDuoRemoteMessage(signer, targetThread,
                 targetOriginalOptions, exceptionPort, pending,
                 pendingActive, objcMsgSend, layer,
                 "addAnimation:forKey:", 2, animation, 0, 0, 0,
-                NULL, logger, error)) return NO;
+                NULL, logger, error))) return NO;
         if (!RCDuoRemoteMessage(signer, targetThread,
                 targetOriginalOptions, exceptionPort, pending,
                 pendingActive, objcMsgSend, window, "setHidden:", 1, 0,
@@ -9830,12 +9841,12 @@ static BOOL RCDuoRunOverlay(
             exceptionPort, pending, pendingActive, objcMsgSend, stringClass,
             "stringWithUTF8String:", 1, buffer + offsetKeyBY, 0, 0, 0,
             &keyBY, logger, error)) return NO;
-    if (layer && animationX && keyBX && !RCDuoRemoteMessage(
+    if (gKRWDuoOverlayAnimated && layer && animationX && keyBX && !RCDuoRemoteMessage(
             signer, targetThread, targetOriginalOptions, exceptionPort,
             pending, pendingActive, objcMsgSend, layer,
             "addAnimation:forKey:", 2, animationX, keyBX, 0, 0, NULL,
             logger, error)) return NO;
-    if (layer && animationY && keyBY && !RCDuoRemoteMessage(
+    if (gKRWDuoOverlayAnimated && layer && animationY && keyBY && !RCDuoRemoteMessage(
             signer, targetThread, targetOriginalOptions, exceptionPort,
             pending, pendingActive, objcMsgSend, layer,
             "addAnimation:forKey:", 2, animationY, keyBY, 0, 0, NULL,
@@ -9860,7 +9871,7 @@ static BOOL RCDuoRunOverlay(
         @"RC DUO OVERLAY animation_keys=0x%016llx count=%llu hidden=%llu",
         animationKeys, (unsigned long long)animationCount,
         (unsigned long long)hidden);
-    if (animationCount != 2 || hidden != 0) {
+    if (animationCount != (gKRWDuoOverlayAnimated ? 2 : 0) || hidden != 0) {
         if (error) *error = RCError(300, [NSString stringWithFormat:
             @"overlay animation readback failed: keys=0x%016llx count=%llu hidden=%llu",
             animationKeys, (unsigned long long)animationCount,

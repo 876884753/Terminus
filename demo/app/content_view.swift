@@ -43,6 +43,7 @@ struct ContentView: View {
     @State private var phase: Phase = .idle
     @State private var logLines: [String] = []
     @State private var showLog = true
+    @AppStorage("overlay_animation") private var overlayAnimated = true
 
     private let logTimer = Timer.publish(every: 0.5, on: .main, in: .common).autoconnect()
 
@@ -131,6 +132,7 @@ struct ContentView: View {
                     headerCard
                     statusCard
                     stepsCard
+                    animationCard
                     if showLog { logCard }
                     runButton
                 }
@@ -145,6 +147,10 @@ struct ContentView: View {
         .toolbarColorScheme(.dark, for: .navigationBar)
         .preferredColorScheme(.dark)
         .onAppear {
+            if CommandLine.arguments.contains("--no-animation") {
+                overlayAnimated = false
+            }
+            KRWDuoSetOverlayAnimated(overlayAnimated)
             refreshLog()
             if CommandLine.arguments.contains("--auto-run") {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
@@ -295,6 +301,35 @@ struct ContentView: View {
         .padding(.vertical, 10)
     }
 
+    private var animationCard: some View {
+        HStack(spacing: 12) {
+            Image(systemName: overlayAnimated ? "wand.and.stars" : "photo")
+                .font(.system(size: 16))
+                .foregroundStyle(.cyan)
+                .frame(width: 32, height: 32)
+                .background(Color.cyan.opacity(0.12))
+                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+            VStack(alignment: .leading, spacing: 2) {
+                Text("覆盖层动画")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(.white)
+                Text(overlayAnimated ? "图片在 SpringBoard 上漂移" : "仅显示静态图片")
+                    .font(.system(size: 11))
+                    .foregroundStyle(.white.opacity(0.45))
+            }
+            Spacer()
+            Toggle("", isOn: $overlayAnimated)
+                .labelsHidden()
+                .tint(.cyan)
+                .disabled(isRunning)
+        }
+        .padding(14)
+        .background(Color.white.opacity(0.06))
+        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
+            .stroke(Color.white.opacity(0.08), lineWidth: 1))
+    }
+
     private var logCard: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
@@ -392,6 +427,7 @@ struct ContentView: View {
 
     private func run() {
         guard isEnabled else { return }
+        KRWDuoSetOverlayAnimated(overlayAnimated)
         phase = .kaslr
         // Long exploit phases: keep the display from sleeping mid-run.
         UIApplication.shared.isIdleTimerDisabled = true
